@@ -1,0 +1,21 @@
+{
+  "name": "mini-uber",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "concurrently -n ride,location,matching,notification,gateway,dashboard -c blue,green,yellow,magenta,cyan,white \"pnpm --filter @mini-uber/ride-service dev\" \"pnpm --filter @mini-uber/location-service dev\" \"pnpm --filter @mini-uber/matching-service dev\" \"pnpm --filter @mini-uber/notification-service dev\" \"pnpm --filter @mini-uber/api-gateway dev\" \"pnpm --filter @mini-uber/dashboard dev\"",
+    "dashboard": "pnpm --filter @mini-uber/dashboard dev",
+    "clean": "pnpm -r exec rm -rf dist && rm -rf data"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild"
+    ]
+  }
+}
